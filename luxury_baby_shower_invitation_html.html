@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Baby Shower Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fbf4ea;
+      --ivory: #fffaf3;
+      --sand: #ead7bd;
+      --gold: #a97733;
+      --deep-gold: #7f5523;
+      --brown: #3f2818;
+      --soft: rgba(255, 250, 243, 0.88);
+      --shadow: 0 18px 60px rgba(74, 45, 22, 0.22);
+      --radius: 28px;
+      --bg1: #f7eadb;
+      --bg2: #fff9ef;
+      --bg3: #ead5b7;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    img, svg, video { max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    a, button { touch-action: manipulation; }
+
+    body {
+      margin: 0;
+      width: 100%;
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255,255,255,0.95), transparent 24%),
+        radial-gradient(circle at 85% 15%, rgba(180,126,60,0.18), transparent 28%),
+        linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 48%, var(--bg3) 100%);
+      color: var(--brown);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(169,119,51,0.12) 1px, transparent 1px),
+        linear-gradient(120deg, rgba(255,255,255,0.45), rgba(255,255,255,0));
+      background-size: 24px 24px, cover;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .float { position: fixed; pointer-events: none; opacity: .55; z-index: -1; filter: blur(.2px); }
+    .float.one { top: 4%; left: -30px; font-size: 130px; transform: rotate(-20deg); }
+    .float.two { bottom: 4%; right: -20px; font-size: 120px; transform: rotate(16deg); }
+    .float.three { top: 45%; left: 4%; font-size: 52px; animation: drift 8s ease-in-out infinite; }
+    .float.four { top: 38%; right: 8%; font-size: 54px; animation: drift 7s ease-in-out infinite reverse; }
+    @keyframes drift { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-18px) rotate(5deg); } }
+
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #f4dfc7, #fffaf2 46%, #d6aa72);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      transition: opacity .9s ease, visibility .9s ease;
+      overflow: hidden;
+    }
+    .splash.hide { opacity: 0; visibility: hidden; }
+
+    .envelope-wrap {
+      width: min(92vw, 460px);
+      min-height: 335px;
+      perspective: 1000px;
+      position: relative;
+    }
+
+    .envelope {
+      width: 100%;
+      min-height: 315px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #fff7ec, #e0bd8c);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(169,119,51,.45);
+      text-align: center;
+      padding: 44px 28px;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 58%;
+      background: linear-gradient(160deg, rgba(255,255,255,.5), rgba(169,119,51,.2));
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform .8s ease;
+      z-index: 3;
+    }
+
+    .envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 50%, rgba(169,119,51,.16) 50%);
+      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .envelope.opening::before { transform: rotateX(180deg); }
+    .envelope.opening { animation: envelopeLift .9s ease forwards; }
+
+    @keyframes envelopeLift {
+      0% { transform: translateY(0) scale(1); }
+      60% { transform: translateY(-18px) scale(1.02); }
+      100% { transform: translateY(8px) scale(.98); }
+    }
+
+    .teddy-pop {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%) scale(.2);
+      font-size: 86px;
+      opacity: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .teddy-pop.show { animation: teddyPop 1.05s ease forwards; }
+    @keyframes teddyPop {
+      0% { transform: translate(-50%, -20%) scale(.2) rotate(-8deg); opacity: 0; }
+      55% { transform: translate(-50%, -86%) scale(1.2) rotate(6deg); opacity: 1; }
+      100% { transform: translate(-50%, -70%) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 14px;
+      border-radius: 4px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall 1.8s linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .seal {
+      width: 74px; height: 74px; border-radius: 50%;
+      margin: 0 auto 18px; display: grid; place-items: center;
+      background: var(--gold); color: white;
+      font-size: 34px;
+      position: relative; z-index: 4;
+      box-shadow: 0 10px 26px rgba(127,85,35,.25);
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    .brand { font-family: 'Cormorant Garamond', serif; color: var(--deep-gold); font-size: clamp(32px, 6vw, 50px); font-weight: 700; letter-spacing: .5px; position: relative; z-index: 4; }
+    .tagline { margin-top: 10px; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; position: relative; z-index: 4; }
+
+    .open-btn, .btn {
+      border: 1px solid rgba(169,119,51,.55);
+      background: linear-gradient(135deg, #b98645, #f1d3a4, #a97733);
+      color: white; padding: 14px 24px; border-radius: 999px;
+      font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      cursor: pointer; box-shadow: 0 12px 25px rgba(127,85,35,.24);
+      text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      transition: transform .2s ease, box-shadow .2s ease; font-size: clamp(11px, 2.8vw, 13px); line-height: 1.25; min-height: 46px; text-align: center; white-space: normal;
+    }
+    .open-btn { margin-top: 28px; position: relative; z-index: 4; }
+    .open-btn:hover, .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 32px rgba(127,85,35,.3); }
+    .btn.secondary { background: rgba(255,250,243,.72); color: var(--deep-gold); border: 1px solid rgba(169,119,51,.55); }
+
+    .wrap { width: min(1120px, calc(100% - 24px)); margin: 0 auto; padding: clamp(16px, 4vw, 34px) 0 150px; }
+    .hero { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: stretch; }
+    .card { background: var(--soft); border: 1px solid rgba(169,119,51,.38); border-radius: clamp(18px, 4vw, var(--radius)); box-shadow: var(--shadow); backdrop-filter: blur(8px); overflow: hidden; position: relative; }
+    .invite { padding: clamp(26px, 5vw, 54px); text-align: center; }
+    .corner-floral { position: absolute; font-size: clamp(58px, 12vw, 120px); opacity: .55; color: var(--gold); filter: sepia(.3); }
+    .corner-floral.left { top: -18px; left: -10px; transform: rotate(-20deg); }
+    .corner-floral.right { bottom: -18px; right: -4px; transform: rotate(16deg); }
+
+    .tiny { text-transform: uppercase; letter-spacing: clamp(2px, 1vw, 5px); font-size: clamp(11px, 2.7vw, 14px); font-weight: 500; }
+    .script { font-family: 'Great Vibes', cursive; font-size: clamp(58px, 13vw, 118px); color: var(--gold); line-height: .92; font-weight: 400; margin: 12px 0; }
+    .title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 8vw, 74px); color: var(--deep-gold); letter-spacing: 3px; font-weight: 700; text-transform: uppercase; margin: 16px 0 10px; }
+    .honoree { font-family: 'Great Vibes', cursive; font-size: clamp(42px, 8vw, 78px); color: var(--deep-gold); margin: 12px 0 20px; }
+    .divider { width: min(420px, 82%); height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 20px auto; position: relative; }
+    .divider::after { content: "♥"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-52%); background: var(--ivory); padding: 0 12px; color: var(--gold); }
+
+    .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(7px, 2vw, 12px); margin: 26px auto 28px; max-width: 620px; width: 100%; }
+    .side-countdown { grid-template-columns: repeat(4, 1fr); margin: 12px auto 0; max-width: 360px; gap: 7px; }
+    .timebox { background: rgba(255,255,255,.55); border: 1px solid rgba(169,119,51,.28); border-radius: clamp(14px, 4vw, 24px); padding: clamp(9px, 3vw, 15px) 6px; box-shadow: inset 0 0 22px rgba(169,119,51,.08); min-width: 0; }
+    .side-countdown .timebox { padding: 8px 5px; border-radius: 15px; }
+    .num { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 7vw, 58px); color: #2f2016; line-height: 1; }
+    .side-countdown .num { font-size: 24px; }
+    .label { margin-top: 5px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.6px; }
+    .side-countdown .label { font-size: 8px; letter-spacing: .9px; }
+
+    .details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(169,119,51,.28); border-bottom: 1px solid rgba(169,119,51,.28); margin: 26px 0; }
+    .detail { padding: 18px 12px; min-height: 112px; display: grid; place-content: center; gap: 8px; border-right: 1px solid rgba(169,119,51,.28); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+    .detail:last-child { border-right: 0; }
+    .icon { font-size: 28px; color: var(--gold); }
+    .actions { display: grid; gap: 12px; max-width: 520px; margin: 0 auto; width: 100%; }
+    .actions .btn, .registry-grid .btn, .rsvp-form .btn, .editor-panel .btn { width: 100%; }
+
+    section { margin-top: 24px; }
+    .section-card { padding: clamp(24px, 4vw, 38px); }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 6vw, 48px); color: var(--deep-gold); text-align: center; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+    .section-sub { text-align: center; max-width: 720px; margin: 0 auto 24px; line-height: 1.7; }
+    .grid { display: grid; gap: 16px; }
+    .registry-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    .mini-card { background: rgba(255,255,255,.48); border: 1px solid rgba(169,119,51,.25); border-radius: 22px; padding: 20px; text-align: center; }
+    .mini-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--deep-gold); margin-bottom: 8px; }
+    .mini-card p { font-size: 13px; line-height: 1.6; margin-bottom: 14px; }
+
+    .editor-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+    .editor-panel { background: rgba(255,255,255,.48); border: 1px solid rgba(169,119,51,.25); border-radius: 22px; padding: 18px; }
+    .editor-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--deep-gold); margin-bottom: 12px; }
+    .field-row { display: grid; gap: 8px; margin-bottom: 12px; }
+    .field-row label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--deep-gold); font-weight: 700; }
+    input, select, textarea { width: 100%; max-width: 100%; border: 1px solid rgba(169,119,51,.35); background: rgba(255,255,255,.65); border-radius: 18px; padding: 15px 16px; font-family: 'Montserrat', sans-serif; color: var(--brown); outline: none; font-size: 16px; }
+    textarea { min-height: 110px; resize: vertical; }
+    input[type="color"] { height: 46px; padding: 5px; cursor: pointer; }
+
+    .rsvp-form { display: grid; gap: 12px; max-width: 680px; margin: 0 auto; }
+    .theme-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); }
+    .theme { min-height: clamp(105px, 20vw, 170px); border-radius: 24px; padding: 14px; display: flex; align-items: end; justify-content: center; text-align: center; border: 1px solid rgba(169,119,51,.28); font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--deep-gold); font-weight: 600; background-size: cover; overflow: hidden; position: relative; cursor: pointer; }
+    .theme::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, rgba(255,250,243,.92)); }
+    .theme span { position: relative; }
+    
+    .teddy { background: radial-gradient(circle at center, #d8a76b 0 12%, transparent 13%), linear-gradient(135deg, #fff6e8, #e5c6a0); }
+    .cloud { background: radial-gradient(circle at 25% 30%, #ffd0d6 0 14%, transparent 15%), linear-gradient(135deg, #fff8f2, #ffe7df); }
+    .blue { background: radial-gradient(circle at 25% 20%, #d8efff 0 14%, transparent 15%), linear-gradient(135deg, #eef8ff, #b8dfff); }
+    .sage { background: radial-gradient(circle at 25% 20%, #edf7e9 0 14%, transparent 15%), linear-gradient(135deg, #f5fff2, #c7ddbe); }
+    .gender { background: linear-gradient(135deg, #ffd8e7 0%, #fff6f0 40%, #d8efff 100%); }
+    .stars { background: radial-gradient(circle at 30% 25%, #f9d77d 0 2%, transparent 3%), linear-gradient(135deg, #0f1c35, #192947); color: white; }
+    .selling-list { display: grid; gap: 12px; max-width: 780px; margin: 0 auto; }
+    .selling-item { display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.42); border: 1px solid rgba(169,119,51,.22); border-radius: 18px; padding: 14px; line-height: 1.55; }
+    .selling-item b { color: var(--deep-gold); }
+    .gender-reveal-box {
+      background: linear-gradient(135deg, rgba(255,216,231,.5), rgba(216,239,255,.5));
+      border: 1px solid rgba(169,119,51,.22);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 22px;
+    }
+    .gender-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(169,119,51,.22);
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 14px;
+    }
+    .footer { text-align: center; margin-top: 26px; color: var(--deep-gold); font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; }
+    .made-by {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 20;
+      background: rgba(255,250,243,.82);
+      border: 1px solid rgba(169,119,51,.32);
+      color: var(--deep-gold);
+      padding: 8px 14px;
+      width: max-content;
+      max-width: calc(100% - 24px);
+      text-align: center;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 10px 28px rgba(74,45,22,.14);
+      backdrop-filter: blur(8px);
+    }
+    .made-by b { font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: .5px; text-transform: none; }
+    .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px); background: var(--brown); color: white; padding: 13px 18px; border-radius: 999px; opacity: 0; transition: .3s ease; z-index: 30; font-size: 13px; text-align: center; width: max-content; max-width: 92vw; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 940px) { .hero { grid-template-columns: .42fr 1fr; } .side { display: grid; } }
+    @media (max-width: 760px) {
+      :root { --shadow: 0 12px 34px rgba(74, 45, 22, 0.18); }
+      .wrap { width: min(94vw, 560px); padding-top: 18px; }
+      .hero { gap: 16px; }
+      .details { grid-template-columns: 1fr; }
+      .detail { border-right: 0; border-bottom: 1px solid rgba(169,119,51,.28); min-height: 92px; }
+      .detail:last-child { border-bottom: 0; }
+      .registry-grid, .theme-row, .editor-grid { grid-template-columns: 1fr; }
+      .theme { min-height: 110px; }
+      .float.one, .float.two { opacity: .22; }
+      .envelope-wrap { width: min(94vw, 430px); min-height: 310px; }
+      .envelope { min-height: 292px; padding: 38px 22px; }
+      .seal { width: 64px; height: 64px; font-size: 30px; }
+    }
+
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 18px); padding-bottom: 145px; }
+      .invite { padding: 24px 14px; }
+      .section-card { padding: 20px 14px; }
+      .countdown { gap: 6px; }
+      .num { font-size: clamp(26px, 11vw, 40px); }
+      .label { font-size: 9px; letter-spacing: .8px; }
+      .btn, .open-btn { padding: 12px 14px; letter-spacing: .8px; }
+      .made-by { font-size: 9px; padding: 7px 10px; }
+      .made-by b { font-size: 13px; }
+      .footer { font-size: 10px; line-height: 1.6; }
+    }
+
+    @media (min-width: 761px) and (max-width: 939px) {
+      .wrap { width: min(92vw, 820px); }
+      .registry-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="float one">❀</div><div class="float two">🧸</div><div class="float three">♡</div><div class="float four">✦</div>
+
+  <div class="splash" id="splash">
+    <div class="envelope-wrap">
+      <div class="teddy-pop" id="teddyPop">🧸</div>
+      <div class="envelope" id="envelope">
+        <div class="seal">♥</div>
+        <h1 class="brand" id="envelopeTitle">You Are Invited</h1>
+        <p class="tagline" id="envelopeSubtitle">A sweet little celebration is waiting inside</p>
+        <button class="open-btn" onclick="openInvite()">Open Invitation ♥</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="hero">
+      <aside class="card section-card side">
+        <div class="mini-card">
+          <h3>Customize</h3>
+          <p>Edit the theme, event details, RSVP, registry, Google links, and Canva link below.</p>
+          <a class="btn secondary" href="#customize">Edit Theme</a>
+        </div>
+      </aside>
+
+      <section class="card invite" id="invite">
+        <div class="corner-floral left">❀</div><div class="corner-floral right">❁</div>
+        <p class="tiny">A Little</p>
+        <h1 class="script" id="babyText">Baby Girl</h1>
+        <p class="tiny">Is On The Way!</p>
+        <h2 class="title" id="eventTitle">Baby Shower</h2>
+        <p class="tiny">Honoring</p>
+        <h3 class="honoree" id="honoreeName">Amara Bennett</h3>
+        <div class="divider"></div>
+        <p class="tiny">Countdown To Baby Girl</p>
+
+        <div class="countdown" aria-label="Countdown timer">
+          <div class="timebox"><div class="num" id="days">00</div><div class="label">Days</div></div>
+          <div class="timebox"><div class="num" id="hours">00</div><div class="label">Hrs</div></div>
+          <div class="timebox"><div class="num" id="mins">00</div><div class="label">Mins</div></div>
+          <div class="timebox"><div class="num" id="secs">00</div><div class="label">Secs</div></div>
+        </div>
+
+        <div class="details">
+          <div class="detail"><div class="icon">📅</div><div id="dateDisplay">Saturday<br>May 25, 2026</div></div>
+          <div class="detail"><div class="icon">🕑</div><div id="timeDisplay">At 2:00 PM</div></div>
+          <div class="detail"><div class="icon">📍</div><div id="locationDisplay">The Rose Garden<br>Miami, FL</div></div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#rsvp">RSVP Now ♥</a>
+          <a class="btn secondary" href="#registry">View Baby Registry 🎁</a>
+          <a class="btn secondary" target="_blank" rel="noopener" id="mapBtn">Open Google Maps 📍</a>
+          <a class="btn secondary" target="_blank" rel="noopener" id="calendarBtn">Add To Google Calendar 🗓️</a>
+          <a class="btn secondary" target="_blank" rel="noopener" id="canvaBtn">Edit In Canva ✨</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="card section-card" id="customize">
+      <h2 class="section-title">Customer Theme Editor</h2>
+      <p class="section-sub">This lets your customer personalize the demo before you publish their final live link. For Etsy, you can keep this section in the template or remove it after customization.</p>
+
+      <div class="grid theme-row" style="margin-bottom:18px;">
+        <button class="theme cloud" onclick="applyTheme('cloud')"><span>Balloons & Clouds</span></button>
+        <button class="theme teddy" onclick="applyTheme('teddy')"><span>Teddy Bear Luxe</span></button>
+        
+        <button class="theme blue" onclick="applyTheme('blue')"><span>Baby Blue</span></button>
+        <button class="theme sage" onclick="applyTheme('sage')"><span>Sage Green</span></button>
+        <button class="theme gender" onclick="applyTheme('gender')"><span>Gender Reveal</span></button>
+      </div>
+
+      <div class="grid editor-grid">
+        <div class="editor-panel">
+          <h3>Event Details</h3>
+          <div class="field-row"><label>Envelope Title</label><input id="editEnvelopeTitle" value="You Are Invited" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Envelope Subtitle</label><input id="editEnvelopeSubtitle" value="A sweet little celebration is waiting inside" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Parent / Honoree Name</label><input id="editHonoree" value="Amara Bennett" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Baby Text</label><input id="editBabyText" value="Baby Girl" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Gender Reveal Mode</label><select id="editGenderMode" oninput="syncEditor()"><option value="off">Off</option><option value="boy">Boy</option><option value="girl">Girl</option><option value="neutral">Team Green / Surprise</option></select></div>
+          <div class="field-row"><label>Event Title</label><input id="editEventTitle" value="Baby Shower" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Date Text</label><input id="editDate" value="Saturday May 25, 2026" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Time Text</label><input id="editTime" value="At 2:00 PM" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Location Name</label><input id="editLocation" value="The Rose Garden" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Full Address For Google Maps</label><input id="editAddress" value="123 Blossom Lane, Miami, FL 33133" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Countdown Date & Time</label><input id="editCountdown" type="datetime-local" value="2026-05-25T14:00" oninput="syncEditor()"></div>
+        </div>
+
+        <div class="editor-panel">
+          <h3>Links & Colors</h3>
+          <div class="field-row"><label>Canva Template Link</label><input id="editCanva" value="https://www.canva.com" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Google RSVP Form Link</label><input id="editForm" value="https://forms.google.com" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Amazon Registry Link</label><input id="editAmazon" value="https://www.amazon.com/baby-registry" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Target Registry Link</label><input id="editTarget" value="https://www.target.com/gift-registry/baby-registry" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Babylist Registry Link</label><input id="editBabylist" value="https://www.babylist.com" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Main Gold Color</label><input id="editGold" type="color" value="#a97733" oninput="syncEditor()"></div>
+          <div class="field-row"><label>Deep Gold Color</label><input id="editDeepGold" type="color" value="#7f5523" oninput="syncEditor()"></div>
+          <div class="field-row" style="display:none;"><label>Business Credit / Made By</label><input id="editMadeBy" value="KreyolLuxeStudio" readonly></div>
+          <button class="btn" onclick="saveCustomerEdits()" type="button">Save My Edits</button>
+          <button class="btn secondary" onclick="copyShareText()" type="button">Copy Share Message</button>
+          <button class="btn secondary" onclick="copyCustomerInfo()" type="button">Copy Order Details</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card section-card" id="genderRevealSection">
+      <h2 class="section-title">Gender Reveal (Optional)</h2>
+      <p class="section-sub">Customers can turn this section on or off for gender reveal parties or combo baby shower + reveal events.</p>
+
+      <div class="gender-reveal-box">
+        <h3 class="honoree" id="genderRevealTitle">Boy or Girl?</h3>
+        <p id="genderRevealText">Pop the balloons and celebrate the sweetest surprise together.</p>
+        <div class="gender-badge" id="genderBadge">🎀 Team Pink or 💙 Team Blue</div>
+      </div>
+    </section>
+
+    <section class="card section-card" id="registry">
+      <h2 class="section-title">Baby Registry</h2>
+      <p class="section-sub">Thank you for showering baby with love. Choose any registry below.</p>
+      <div class="grid registry-grid">
+        <div class="mini-card"><h3>Amazon</h3><p>Shop diapers, bottles, nursery items, and baby must-haves.</p><a class="btn" id="amazonBtn" href="https://www.amazon.com/baby-registry" target="_blank" rel="noopener">Open Amazon</a></div>
+        <div class="mini-card"><h3>Target</h3><p>Soft baby essentials, clothing, decor, and feeding supplies.</p><a class="btn" id="targetBtn" href="https://www.target.com/gift-registry/baby-registry" target="_blank" rel="noopener">Open Target</a></div>
+        <div class="mini-card"><h3>Babylist</h3><p>One registry for every store and sweet little surprise.</p><a class="btn" id="babylistBtn" href="https://www.babylist.com" target="_blank" rel="noopener">Open Babylist</a></div>
+      </div>
+    </section>
+
+    <section class="card section-card" id="rsvp">
+      <h2 class="section-title">RSVP</h2>
+      <p class="section-sub">Guests can RSVP directly below. For real response tracking, connect the Google Form button to the host’s Google Form.</p>
+      <form class="rsvp-form" onsubmit="submitRSVP(event)">
+        <input required id="guestName" type="text" placeholder="Your full name" />
+        <select required id="attending"><option value="">Will you attend?</option><option>Yes, I will be there</option><option>No, I cannot attend</option></select>
+        <input id="guestCount" type="number" min="1" max="10" placeholder="Number of guests" />
+        <textarea id="message" placeholder="Leave a sweet message for the parents and baby"></textarea>
+        <button class="btn" type="submit">Save RSVP ♥</button>
+      </form>
+      <div style="text-align:center; margin-top:18px;"><a class="btn secondary" id="formBtn" href="https://forms.google.com" target="_blank" rel="noopener">Open Google RSVP Form</a></div>
+    </section>
+
+    <section class="card section-card">
+      <h2 class="section-title">Useful Baby Shower Add-Ons</h2>
+      <div class="selling-list">
+        <div class="selling-item">✨ <span><b>Baby prediction game:</b> guests guess birth date, weight, hair, and eye color.</span></div>
+        <div class="selling-item">💌 <span><b>Advice for the parents:</b> sweet messages saved through Google Form or displayed after RSVP.</span></div>
+        <div class="selling-item">📸 <span><b>Photo upload link:</b> add a Google Drive or Google Photos album for guests to upload memories.</span></div>
+        <div class="selling-item">👗 <span><b>Dress code section:</b> color palette and outfit guidance so pictures look expensive-expensive.</span></div>
+        <div class="selling-item">🎵 <span><b>Song request box:</b> let guests suggest songs for the shower playlist.</span></div>
+        <div class="selling-item">🎁 <span><b>Diaper raffle:</b> add instructions, raffle prize, and ticket rules.</span></div>
+        <div class="selling-item">📍 <span><b>Parking / venue notes:</b> entrance info, parking tips, and contact person.</span></div>
+        <div class="selling-item">🗓️ <span><b>Google Calendar:</b> guests save the date with one tap.</span></div>
+      </div>
+    </section>
+
+    <section class="card section-card" id="smallCountdown">
+      <h2 class="section-title">Countdown</h2>
+      <p class="section-sub">Small, clean, and cute at the bottom.</p>
+      <div class="countdown side-countdown" aria-label="Small bottom countdown timer">
+        <div class="timebox"><div class="num" id="sideDays">00</div><div class="label">Days</div></div>
+        <div class="timebox"><div class="num" id="sideHours">00</div><div class="label">Hrs</div></div>
+        <div class="timebox"><div class="num" id="sideMins">00</div><div class="label">Mins</div></div>
+        <div class="timebox"><div class="num" id="sideSecs">00</div><div class="label">Secs</div></div>
+      </div>
+    </section>
+
+    <p class="footer">Invite beautifully • Share instantly • Countdown live • Memories forever ♥</p>
+  </main>
+
+  <div class="made-by">Made by: <b id="madeByName">KreyolLuxeStudio</b></div>
+
+  <div class="toast" id="toast">Saved.</div>
+
+  <script>
+    const themes = {
+      blue: { gold:'#6aa6d9', deep:'#3c6f9a', bg1:'#eef8ff', bg2:'#f7fbff', bg3:'#b8dfff', baby:'Baby Boy' },
+      sage: { gold:'#7fa06a', deep:'#557347', bg1:'#f4fbf0', bg2:'#fbfff8', bg3:'#c7ddbe', baby:'Little Sprout' },
+      gender: { gold:'#c38bb0', deep:'#6e8eb2', bg1:'#fff1f6', bg2:'#fffaf8', bg3:'#d8efff', baby:'Baby Loading...' },
+      
+      teddy: { gold:'#9c6a32', deep:'#6d441d', bg1:'#fff6e8', bg2:'#fffaf2', bg3:'#e5c6a0', baby:'Baby Bear' },
+      cloud: { gold:'#c58b79', deep:'#8b5146', bg1:'#fff8f2', bg2:'#fff3f0', bg3:'#ffe7df', baby:'Baby Girl' },
+      stars: { gold:'#d9b76f', deep:'#f3d992', bg1:'#111b33', bg2:'#17233f', bg3:'#273555', baby:'Little Star' }
+    };
+
+    let eventInfo = {
+      genderMode: 'off',
+      envelopeTitle: 'You Are Invited', envelopeSubtitle: 'A sweet little celebration is waiting inside',
+      honoree: 'Amara Bennett', babyText: 'Baby Girl', eventTitle: 'Baby Shower',
+      dateText: 'Saturday May 25, 2026', timeText: 'At 2:00 PM', locationName: 'The Rose Garden',
+      address: '123 Blossom Lane, Miami, FL 33133', countdownDate: '2026-05-25T14:00:00',
+      canvaURL: 'https://www.canva.com', googleFormURL: 'https://forms.google.com',
+      amazonRegistry: 'https://www.amazon.com/baby-registry', targetRegistry: 'https://www.target.com/gift-registry/baby-registry', babylistRegistry: 'https://www.babylist.com',
+      madeBy: 'KreyolLuxeStudio'
+    };
+
+    function openInvite() {
+      document.getElementById('envelope').classList.add('opening');
+      document.getElementById('teddyPop').classList.add('show');
+      makeConfetti();
+      setTimeout(() => document.getElementById('splash').classList.add('hide'), 1150);
+    }
+
+    function makeConfetti() {
+      const colors = ['#a97733', '#f1d3a4', '#ffffff', '#d6aa72', '#7f5523', '#f7eadb'];
+      for (let i = 0; i < 38; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = Math.random() * .45 + 's';
+        piece.style.animationDuration = 1.4 + Math.random() * 1.1 + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2900);
+      }
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function showToast(text) { const t = document.getElementById('toast'); t.textContent = text; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2800); }
+
+    function updateCountdown() {
+      const target = new Date(eventInfo.countdownDate).getTime();
+      const now = new Date().getTime();
+      const distance = Math.max(0, target - now);
+      const d = pad(Math.floor(distance / (1000 * 60 * 60 * 24)));
+      const h = pad(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+      const m = pad(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
+      const s = pad(Math.floor((distance % (1000 * 60)) / 1000));
+
+      document.getElementById('days').textContent = d;
+      document.getElementById('hours').textContent = h;
+      document.getElementById('mins').textContent = m;
+      document.getElementById('secs').textContent = s;
+      document.getElementById('sideDays').textContent = d;
+      document.getElementById('sideHours').textContent = h;
+      document.getElementById('sideMins').textContent = m;
+      document.getElementById('sideSecs').textContent = s;
+    }
+
+    function buildGoogleLinks() {
+      document.getElementById('mapBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(eventInfo.address)}`;
+      const start = new Date(eventInfo.countdownDate);
+      const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+      const formatDate = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const calendarURL = new URL('https://calendar.google.com/calendar/render');
+      calendarURL.searchParams.set('action', 'TEMPLATE');
+      calendarURL.searchParams.set('text', `${eventInfo.honoree} ${eventInfo.eventTitle}`);
+      calendarURL.searchParams.set('dates', `${formatDate(start)}/${formatDate(end)}`);
+      calendarURL.searchParams.set('details', 'Join us for a beautiful baby shower. RSVP and view registry through the digital invitation.');
+      calendarURL.searchParams.set('location', eventInfo.address);
+      document.getElementById('calendarBtn').href = calendarURL.toString();
+      document.getElementById('canvaBtn').href = eventInfo.canvaURL;
+      document.getElementById('formBtn').href = eventInfo.googleFormURL;
+      document.getElementById('amazonBtn').href = eventInfo.amazonRegistry;
+      document.getElementById('targetBtn').href = eventInfo.targetRegistry;
+      document.getElementById('babylistBtn').href = eventInfo.babylistRegistry;
+    }
+
+    function syncEditor() {
+      eventInfo.envelopeTitle = document.getElementById('editEnvelopeTitle').value || 'You Are Invited';
+      eventInfo.envelopeSubtitle = document.getElementById('editEnvelopeSubtitle').value || 'Open the invitation';
+      eventInfo.honoree = document.getElementById('editHonoree').value || 'Honoree Name';
+      eventInfo.babyText = document.getElementById('editBabyText').value || 'Baby Girl';
+      eventInfo.eventTitle = document.getElementById('editEventTitle').value || 'Baby Shower';
+      eventInfo.dateText = document.getElementById('editDate').value || 'Event Date';
+      eventInfo.timeText = document.getElementById('editTime').value || 'Event Time';
+      eventInfo.locationName = document.getElementById('editLocation').value || 'Location';
+      eventInfo.address = document.getElementById('editAddress').value || '';
+      eventInfo.countdownDate = document.getElementById('editCountdown').value || eventInfo.countdownDate;
+      eventInfo.canvaURL = document.getElementById('editCanva').value || 'https://www.canva.com';
+      eventInfo.googleFormURL = document.getElementById('editForm').value || 'https://forms.google.com';
+      eventInfo.amazonRegistry = document.getElementById('editAmazon').value || '#';
+      eventInfo.targetRegistry = document.getElementById('editTarget').value || '#';
+      eventInfo.babylistRegistry = document.getElementById('editBabylist').value || '#';
+      eventInfo.madeBy = 'KreyolLuxeStudio';
+
+      document.getElementById('envelopeTitle').textContent = eventInfo.envelopeTitle;
+      document.getElementById('envelopeSubtitle').textContent = eventInfo.envelopeSubtitle;
+      document.getElementById('honoreeName').textContent = eventInfo.honoree;
+      document.getElementById('babyText').textContent = eventInfo.babyText;
+      document.getElementById('eventTitle').textContent = eventInfo.eventTitle;
+      document.getElementById('madeByName').textContent = eventInfo.madeBy;
+      eventInfo.genderMode = document.getElementById('editGenderMode').value;
+
+      const revealSection = document.getElementById('genderRevealSection');
+      const revealTitle = document.getElementById('genderRevealTitle');
+      const revealText = document.getElementById('genderRevealText');
+      const badge = document.getElementById('genderBadge');
+
+      if(eventInfo.genderMode === 'off') {
+        revealSection.style.display = 'none';
+      } else {
+        revealSection.style.display = 'block';
+      }
+
+      if(eventInfo.genderMode === 'boy') {
+        revealTitle.textContent = 'It’s A Boy!';
+        revealText.textContent = 'Tiny kicks, tiny sneakers, and a whole lot of love are on the way.';
+        badge.textContent = '💙 Baby Boy Celebration';
+      }
+
+      if(eventInfo.genderMode === 'girl') {
+        revealTitle.textContent = 'It’s A Girl!';
+        revealText.textContent = 'Sugar, sweetness, bows, and endless cuddles are coming soon.';
+        badge.textContent = '🎀 Baby Girl Celebration';
+      }
+
+      if(eventInfo.genderMode === 'neutral') {
+        revealTitle.textContent = 'Team Green';
+        revealText.textContent = 'The sweetest surprise is waiting to be revealed at the shower.';
+        badge.textContent = '🤍 Gender Surprise';
+      }
+      document.getElementById('dateDisplay').innerHTML = eventInfo.dateText.replace(' ', '<br>');
+      document.getElementById('timeDisplay').textContent = eventInfo.timeText;
+      document.getElementById('locationDisplay').innerHTML = `${eventInfo.locationName}<br>${eventInfo.address.split(',').slice(-2).join(',').trim()}`;
+
+      document.documentElement.style.setProperty('--gold', document.getElementById('editGold').value);
+      document.documentElement.style.setProperty('--deep-gold', document.getElementById('editDeepGold').value);
+      buildGoogleLinks();
+      updateCountdown();
+    }
+
+    function applyTheme(name) {
+      const theme = themes[name];
+      if (!theme) return;
+      document.documentElement.style.setProperty('--gold', theme.gold);
+      document.documentElement.style.setProperty('--deep-gold', theme.deep);
+      document.documentElement.style.setProperty('--bg1', theme.bg1);
+      document.documentElement.style.setProperty('--bg2', theme.bg2);
+      document.documentElement.style.setProperty('--bg3', theme.bg3);
+      document.getElementById('editGold').value = theme.gold;
+      document.getElementById('editDeepGold').value = theme.deep;
+      document.getElementById('editBabyText').value = theme.baby;
+      syncEditor();
+      showToast('Theme updated. Cute, cute.');
+    }
+
+    function submitRSVP(event) {
+      event.preventDefault();
+      const data = { name: guestName.value, attending: attending.value, guests: guestCount.value, message: message.value, submittedAt: new Date().toISOString() };
+      const existing = JSON.parse(localStorage.getItem('babyShowerRSVPs') || '[]');
+      existing.push(data);
+      localStorage.setItem('babyShowerRSVPs', JSON.stringify(existing));
+      event.target.reset();
+      showToast('RSVP saved. For live tracking, use Google Forms.');
+    }
+
+    function copyShareText() {
+      const text = `You are invited to ${eventInfo.honoree}'s ${eventInfo.eventTitle}! Tap the link to RSVP, view registry, get directions, and see the live countdown.`;
+      navigator.clipboard.writeText(text).then(() => showToast('Share message copied.'));
+    }
+
+    function saveCustomerEdits() {
+      syncEditor();
+      localStorage.setItem('babyShowerInvitationEdits', JSON.stringify(eventInfo));
+      showToast('Edits saved on this device.');
+    }
+
+    function loadCustomerEdits() {
+      const saved = localStorage.getItem('babyShowerInvitationEdits');
+      if (!saved) return;
+      try {
+        const data = JSON.parse(saved);
+        eventInfo = { ...eventInfo, ...data };
+        document.getElementById('editEnvelopeTitle').value = eventInfo.envelopeTitle;
+        document.getElementById('editEnvelopeSubtitle').value = eventInfo.envelopeSubtitle;
+        document.getElementById('editHonoree').value = eventInfo.honoree;
+        document.getElementById('editBabyText').value = eventInfo.babyText;
+        document.getElementById('editEventTitle').value = eventInfo.eventTitle;
+        document.getElementById('editDate').value = eventInfo.dateText;
+        document.getElementById('editTime').value = eventInfo.timeText;
+        document.getElementById('editLocation').value = eventInfo.locationName;
+        document.getElementById('editAddress').value = eventInfo.address;
+        document.getElementById('editCountdown').value = String(eventInfo.countdownDate).slice(0,16);
+        document.getElementById('editCanva').value = eventInfo.canvaURL;
+        document.getElementById('editForm').value = eventInfo.googleFormURL;
+        document.getElementById('editAmazon').value = eventInfo.amazonRegistry;
+        document.getElementById('editTarget').value = eventInfo.targetRegistry;
+        document.getElementById('editBabylist').value = eventInfo.babylistRegistry;
+        document.getElementById('editMadeBy').value = 'KreyolLuxeStudio';
+        document.getElementById('editGenderMode').value = eventInfo.genderMode;
+        syncEditor();
+      } catch (error) {
+        console.warn('Saved edits could not be loaded:', error);
+      }
+    }
+
+    function copyCustomerInfo() {
+      syncEditor();
+      const orderDetails = `Baby Shower Invitation Details
+
+Envelope Title: ${eventInfo.envelopeTitle}
+Envelope Subtitle: ${eventInfo.envelopeSubtitle}
+Honoree: ${eventInfo.honoree}
+Baby Text: ${eventInfo.babyText}
+Event Title: ${eventInfo.eventTitle}
+Date: ${eventInfo.dateText}
+Time: ${eventInfo.timeText}
+Location: ${eventInfo.locationName}
+Address: ${eventInfo.address}
+Countdown: ${eventInfo.countdownDate}
+Gender Reveal: ${eventInfo.genderMode}
+Canva Link: ${eventInfo.canvaURL}
+Google RSVP Form: ${eventInfo.googleFormURL}
+Amazon Registry: ${eventInfo.amazonRegistry}
+Target Registry: ${eventInfo.targetRegistry}
+Babylist Registry: ${eventInfo.babylistRegistry}
+Made By: KreyolLuxeStudio`;
+      navigator.clipboard.writeText(orderDetails).then(() => showToast('Order details copied.'));
+    }
+
+    loadCustomerEdits();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    buildGoogleLinks();
+    syncEditor();
+  </script>
+</body>
+</html>
